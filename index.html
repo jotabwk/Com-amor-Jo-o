@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lírios para a mais linda de todas as flores./title>
+<title>Lily Point-Lines</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
@@ -33,28 +33,26 @@
     z-index: 2;
     pointer-events: none;
     font-family: 'Alex Brush', cursive;
-    font-size: clamp(1.75rem, 4.5vw, 2.7rem);
+    font-size: clamp(1.8rem, 4.6vw, 2.75rem);
     line-height: 1.25;
-    
-    /* Cores extraídas diretamente das pétalas dos lírios (pale -> pink -> crimson) */
-    background: linear-gradient(180deg, #ffdae7 0%, #f25485 55%, #d11245 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    
-    /* Sombra suave para destacar sobre o fundo preto e manter legibilidade */
-    filter: drop-shadow(0 2px 10px rgba(209, 18, 69, 0.45));
-    
-    /* Suave aparição ao carregar */
+
+    /* Mesma cor rosa das pétalas (C.pink) com brilho rosa-claro e carmesim */
+    color: #f45887;
+    text-shadow:
+      0 0 12px rgba(209, 18, 69, 0.75),
+      0 0 24px rgba(255, 218, 231, 0.25);
+
     opacity: 0;
-    animation: fadeIn 2.5s ease-out 0.5s forwards;
+    animation: fadeIn 2.2s ease-out 0.4s forwards;
   }
   .love-note .signature {
     display: block;
     margin-top: 0.35em;
     font-size: 1.15em;
-    background: linear-gradient(180deg, #ffdae7 10%, #f25485 90%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #ffdae7;
+    text-shadow:
+      0 0 14px rgba(242, 84, 133, 0.8),
+      0 0 26px rgba(209, 18, 69, 0.5);
   }
   @keyframes fadeIn {
     to { opacity: 1; }
@@ -333,8 +331,7 @@ void main(){
   p += tip * hv;
   vec3 q = uR * p;
   float w = 6.0 - q.z;
-  /* Ajuste sutil no Y (+0.48) para elevar o buquê e dar espaço elegante ao poema */
-  gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.48)*uF, (-q.z*0.15 - uBias)*w, w);
+  gl_Position = vec4(q.x*uF/uAsp, (q.y + 0.42)*uF, (-q.z*0.15 - uBias)*w, w);
   gl_PointSize = uPs * 6.0 / w;
   vC = vec4(aCol, uAlpha * (1.0 - 0.45*tip));
 }`;
@@ -381,7 +378,7 @@ function frameLoop(now) {
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
   gl.uniformMatrix3fv(U.uR, false, R);
   gl.uniform1f(U.uT, t); gl.uniform1f(U.uAsp, asp);
-  gl.uniform1f(U.uF, Math.min(6 / 2.2, 6 * asp / 1.9));
+  gl.uniform1f(U.uF, Math.min(6 / 2.0, 6 * asp / 1.8));
   gl.uniform1f(U.uPs, Math.max(1.6, Math.min(cv.height, cv.width * 1.2) / 900 * 2.5));
   gl.uniform1f(U.uHair, 1.0 + 0.45 * Math.sin(t * 0.55));
 
